@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Senin İçin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #f9d423, #fff6c3);
+    color: #333;
+  }
+  header {
+    text-align: center;
+    padding: 80px 20px 40px;
+  }
+  header h1 { font-size: 40px; margin-bottom: 10px; }
+  header p { font-size: 18px; opacity: 0.85; }
+  section { max-width: 850px; margin: auto; padding: 20px; }
+  .card {
+    display: none;
+    background: rgba(255,255,255,0.9);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+  .card h2 { color: #e0a800; margin-top: 0; }
+  .btn {
+    background: #f9d423;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn:hover { background: #f7c600; transform: scale(1.05); }
+  footer { text-align: center; padding: 30px; font-size: 14px; opacity: 0.7; }
+  .tulips {
+    position: fixed; bottom: -20px; left: 0;
+    width: 100%; pointer-events: none; opacity: 0.35;
+  }
+  .tulip { font-size: 40px; margin: 0 10px; animation: sway 4s ease-in-out infinite; }
+  @keyframes sway {
+    0% {transform: rotate(0deg);} 50% {transform: rotate(3deg);} 100% {transform: rotate(0deg);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Senin İçin</h1>
+  <p>Sarının sıcaklığını ve güzel bir şarkıyı ekledim 💛</p>
+</header>
+
+<section>
+
+  <!-- Mesaj 1 -->
+  <div class="card" id="card1" style="display:block;">
+    <h2>Bir Şeyle Başlamak İstedim</h2>
+    <p>Her şeye rağmen seni sevmeyi durduramıyorum.</p>
+    <button class="btn" onclick="nextCard(2)">Devam etmek ister misin?</button>
+  </div>
+
+  <!-- Mesaj 2 -->
+  <div class="card" id="card2">
+    <h2>Bir Anı</h2>
+    <p>İlk göz göze geldiğimiz anı hâlâ hatırlıyorum…</p>
+    <button class="btn" onclick="nextCard(3)">Biraz daha 🌼</button>
+  </div>
+
+  <!-- Mesaj 3 -->
+  <div class="card" id="card3">
+    <h2>Bir Düşünce</h2>
+    <p>Her şeyi çözmek bizim elimizde.</p>
+    <button class="btn" onclick="nextCard(4)">Şarkıyı dinle 🎧</button>
+  </div>
+
+  <!-- Spotify -->
+  <div class="card" id="card4">
+    <h2>Sen Varsın Diye</h2>
+    <p>Bu şarkı senin için çalabilir 💛</p>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/3b8UW227uLkRDvd0w9e1Sw" width="100%" height="120" frameborder="0" allow="encrypted-media"></iframe>
+  </div>
+
+</section>
+
+<footer>Bu site senin sevdiğin şeyler için hazırlandı 💛</footer>
+
+<div class="tulips">
+  <span class="tulip">🌷</span>
+  <span class="tulip">🌷</span>
+  <span class="tulip">🌷</span>
+  <span class="tulip">🌷</span>
+</div>
+
+<script>
+  function nextCard(n) {
+    document.getElementById("card" + n).style.display = "block";
+    document.getElementById("card" + (n-1)).scrollIntoView({behavior: "smooth"});
+  }
+</script>
+
+</body>
+</html>
